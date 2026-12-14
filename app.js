@@ -38,12 +38,14 @@
   const restoreViewBtn = document.getElementById("room-restore-view-btn");
 
   function getToken() {
-    return sessionStorage.getItem(SESSION_TOKEN_KEY) || "";
+    return localStorage.getItem(SESSION_TOKEN_KEY) || sessionStorage.getItem(SESSION_TOKEN_KEY) || "";
   }
 
   function logout(reason) {
     sessionStorage.removeItem(SESSION_TOKEN_KEY);
     sessionStorage.removeItem(SESSION_EMAIL_KEY);
+    localStorage.removeItem(SESSION_TOKEN_KEY);
+    localStorage.removeItem(SESSION_EMAIL_KEY);
     if (directiveTimer) clearInterval(directiveTimer);
     if (roomTimer) clearInterval(roomTimer);
     appScreen.classList.add("hidden");
@@ -226,7 +228,7 @@
   function enterApp() {
     loginScreen.classList.add("hidden");
     appScreen.classList.remove("hidden");
-    userEmailEl.textContent = sessionStorage.getItem(SESSION_EMAIL_KEY) || "";
+    userEmailEl.textContent = localStorage.getItem(SESSION_EMAIL_KEY) || sessionStorage.getItem(SESSION_EMAIL_KEY) || "";
     updateComposerUI();
     loadDirectiveFeed();
     loadRoomFeed();
@@ -260,6 +262,8 @@
           const data = await resp.json();
           sessionStorage.setItem(SESSION_TOKEN_KEY, data.token);
           sessionStorage.setItem(SESSION_EMAIL_KEY, data.email || "");
+          localStorage.setItem(SESSION_TOKEN_KEY, data.token);
+          localStorage.setItem(SESSION_EMAIL_KEY, data.email || "");
           enterApp();
         } catch (err) {
           loginError.textContent = err.message || "Google 로그인 오류";
