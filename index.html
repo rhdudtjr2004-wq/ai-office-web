@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 비서실 · 피클 &amp; 메타 뮤즈</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-badge">AI OFFICE · PICKLE + MUSE</div>
+      <h1>AI 비서실</h1>
+      <p>피클 AI와 메타 뮤즈가 한 방에서 회의하는 개인 비서실입니다.<br />허용된 Google 계정으로 로그인해 주세요.</p>
+      <div id="google-signin-btn" class="google-btn-wrap"></div>
+      <p id="login-error" class="login-error hidden"></p>
+      <p class="config-hint" id="config-hint"></p>
+    </div>
+  </div>
+
+  <div id="app-screen" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">AI 비서실</div>
+          <div id="user-email" class="user-email"></div>
+        </div>
+      </div>
+      <button id="logout-btn" class="ghost-btn" type="button">로그아웃</button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button id="tab-directive" class="tab-btn active" type="button" data-tab="directive">비서실 지시</button>
+      <button id="tab-room" class="tab-btn" type="button" data-tab="room">에이전트 채팅방</button>
+    </nav>
+
+    <main class="main-area">
+      <!-- 탭 1: 비서실 지시 -->
+      <section id="panel-directive" class="panel active">
+        <div class="directive-card">
+          <div class="section-label">대상 선택 (1회 질문)</div>
+          <div class="target-pills">
+            <button type="button" class="pill-btn active" data-target="agent-room">메타 뮤즈</button>
+            <button type="button" class="pill-btn" data-target="pickle">피클 AI</button>
+          </div>
+          <form id="directive-form" class="directive-form">
+            <textarea id="directive-input" rows="3" placeholder="선택한 AI에게 1회 질문을 보내세요..." required></textarea>
+            <button type="submit" class="primary-btn">지시 보내기</button>
+          </form>
+        </div>
+
+        <div class="feed-header">
+          <span>최근 지시 및 답변 (25초마다 확인)</span>
+          <button id="refresh-directive-btn" class="ghost-btn small" type="button">새로고침</button>
+        </div>
+        <div id="directive-list" class="directive-list"></div>
+      </section>
+
+      <!-- 탭 2: 에이전트 채팅방 -->
+      <section id="panel-room" class="panel">
+        <div class="room-toolbar">
+          <span id="room-status" class="room-status">28초마다 동기화 중</span>
+          <div class="room-actions">
+            <button id="room-clear-view-btn" class="ghost-btn small" type="button">화면 정리</button>
+            <button id="room-restore-view-btn" class="ghost-btn small hidden" type="button">되돌리기</button>
+          </div>
+        </div>
+
+        <div id="chat-feed" class="chat-feed"></div>
+
+        <div class="composer-wrap">
+          <div class="mode-bar">
+            <div class="mode-toggle">
+              <button type="button" id="mode-single-btn" class="mode-btn active">💬 1회 질문</button>
+              <button type="button" id="mode-meeting-btn" class="mode-btn">🤝 자동 회의</button>
+            </div>
+            <div id="turn-pills" class="turn-pills hidden">
+              <button type="button" class="turn-pill active" data-turns="4">4턴</button>
+              <button type="button" class="turn-pill" data-turns="6">6턴</button>
+              <button type="button" class="turn-pill" data-turns="8">8턴</button>
+            </div>
+          </div>
+          <div id="composer-guide" class="composer-guide">메타 뮤즈에게 1회 질문을 보냅니다.</div>
+          <form id="room-form" class="room-form">
+            <textarea id="room-input" rows="2" placeholder="메타 뮤즈에게 보낼 질문을 입력하세요..." required></textarea>
+            <button type="submit" class="primary-btn">전송</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
